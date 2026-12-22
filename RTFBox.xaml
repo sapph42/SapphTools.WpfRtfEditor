@@ -1,0 +1,92 @@
+<UserControl x:Class="SapphTools.WpfRtfEditor.RtfBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:SapphTools.WpfRtfEditor"
+             xmlns:ColorPicker="clr-namespace:SapphTools.WpfColorPicker;assembly=SapphTools.WpfColorPicker"
+             mc:Ignorable="d"
+             d:DesignWidth="600" d:DesignHeight="400" Loaded="RtfBox_Loaded" PreviewKeyDown="RtfBox_KeyDown">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="FontList" d:IsDataSource="True" ObjectType="{x:Type local:FontList}"/>
+        <ObjectDataProvider x:Key="FontHeight" d:IsDataSource="True" ObjectType="{x:Type local:FontHeight}"/>
+    </UserControl.Resources>
+    <UserControl.InputBindings>
+        <KeyBinding Command="{x:Static local:RtfBox.SearchCommand}" Gesture="Ctrl+F"/>
+    </UserControl.InputBindings>
+    <DockPanel>
+        <ToolBar x:Name="Toolbar" DockPanel.Dock="Top">
+            <ComboBox x:Name="FontType" ItemsSource="{Binding Mode=OneWay, Source={StaticResource FontList}}" DropDownClosed="FontType_DropDownClosed" />
+            <ComboBox x:Name="FontHeight" ItemsSource="{Binding Mode=OneWay, Source={StaticResource FontHeight}}"  DropDownClosed="FontHeight_DropDownClosed" />
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonBold" ToolTip="Bold" Click="ToolStripButtonBold_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Bold.png" Stretch="None"/>
+            </ToggleButton>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonItalic" ToolTip="Italic" Click="ToolStripButtonItalic_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Italic.png" Stretch="None"/>
+            </ToggleButton>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonUnderline" ToolTip="Underline" Click="ToolStripButtonUnderline_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Underline.png" Stretch="None"/>
+            </ToggleButton>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonStrikethrough" ToolTip="Strikethrough" Click="ToolStripButtonStrikethrough_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Strikeout.png" Stretch="None"/>
+            </ToggleButton>
+            <Separator/>
+            <Button Focusable="False" x:Name="ToolStripButtonForeColor" Click="ForeColor_Selected">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="A" FontWeight="Bold" FontSize="12" Width="14" Foreground="{Binding ElementName=ForeColorPicker, Path=CurrentColor}" TextAlignment="Center"/>
+                    <ColorPicker:ColorPickerControlView x:Name="ForeColorPicker" ColorSelected="ForeColor_Selected" />
+                </StackPanel>
+            </Button>
+            <Button Focusable="False" x:Name="ToolStripButtonBackColor" Click="BackColor_Selected">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/SapphTools.WpfRtfEditor;component/Images/Textcolor.png" Stretch="None"/>
+                    <ColorPicker:ColorPickerControlView x:Name="BackColorPicker" CurrentColor="Yellow" ColorSelected="BackColor_Selected" />
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonAlignLeft" ToolTip="Align Left" Click="ToolStripButtonAlignLeft_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/AlignLeft.png" Stretch="None"/>
+            </ToggleButton>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonAlignCenter" ToolTip="Align Center" Click="ToolStripButtonAlignCenter_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/AlignCenter.png" Stretch="None"/>
+            </ToggleButton>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonAlignRight" ToolTip="Align Right" Click="ToolStripButtonAlignRight_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/AlignRight.png" Stretch="None"/>
+            </ToggleButton>
+            <Separator/>
+            <ToggleButton Focusable="False" x:Name="ToolStripButtonBulletList" ToolTip="Bullet List" Click="ToolStripButtonBulletList_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/BulletList.png" Stretch="None"/>
+            </ToggleButton>
+            <Separator/>
+            <Button x:Name="ToolStripButtonIndentDelete" ToolTip="Remove Indent" Click="ToolStripButtonIndentDelete_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/IndentRemove.png" Stretch="None"/>
+            </Button>
+            <Button x:Name="ToolStripButtonIndent" ToolTip="Add Indent" Click="ToolStripButtonIndent_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Indent.png" Stretch="None"/>
+            </Button>
+            <Separator/>
+            <Border x:Name="brdButton" BorderThickness="1" BorderBrush="Gray" Width="160" Height="24">
+                <DockPanel HorizontalAlignment="Stretch">
+                    <Button x:Name="ToolStripButtonSearch" ToolTip="Search (Ctrl+F)" DockPanel.Dock="Right" VerticalAlignment="Center" Click="ToolStripButtonSearch_Click">
+                        <Image x:Name="imgSearch" Source="/SapphTools.WpfRtfEditor;component/Images/Search_white_16x.png" Height="16" Width="16" Stretch="None" />
+                    </Button>
+                    <TextBox x:Name="Search" BorderThickness="0" TextChanged="Search_TextChanged" KeyDown="Search_KeyDown" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+            <Button x:Name="ToolStripButtonReplace" ToolTip="Replace" Click="ToolStripButtonReplace_Click">
+                <Image Source="/SapphTools.WpfRtfEditor;component/Images/Search_white_16x.png" Stretch="None"/>
+            </Button>
+        </ToolBar>
+        <DockPanel x:Name="StatusBar" DockPanel.Dock="Bottom" LastChildFill="False">
+            <TextBlock x:Name="LabelRowCol" Text="Row:0 Col:0" FontSize="10" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+            <Slider x:Name="SliderZoom" DockPanel.Dock="Right" Width="100" Value="1" Delay="100" Interval="5"  Minimum="1" Maximum="2" Margin="4"/>
+        </DockPanel>
+        <local:RichTextBoxEx x:Name="RichTextControl" AcceptsTab="True" FontFamily="Segoe UI" FontSize="16"
+                             IsInactiveSelectionHighlightEnabled="True" VerticalScrollBarVisibility="Auto"
+                             SelectionChanged="RichTextControl_SelectionChanged" TextChanged="RichTextControl_TextChanged">
+            <local:RichTextBoxEx.LayoutTransform>
+                <ScaleTransform ScaleX="{Binding Value, ElementName=SliderZoom}" ScaleY="{Binding Value, ElementName=SliderZoom}"/>
+            </local:RichTextBoxEx.LayoutTransform>
+        </local:RichTextBoxEx>
+    </DockPanel>
+</UserControl>
