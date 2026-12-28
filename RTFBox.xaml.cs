@@ -69,10 +69,10 @@ public partial class RtfBox : UserControl {
     public void Clear() => RichText = string.Empty;
     public string GetRtf() => RichText;
     public void Reset() {
-        Search.Clear();
         IsUndoEnabled = false;
-        Clear();
         Search.IsUndoEnabled = false;
+        Search.Clear();
+        Clear();
         Search.IsUndoEnabled = true;
         _manager.ReplacementText = string.Empty;
         _manager.TextToFind = string.Empty;
